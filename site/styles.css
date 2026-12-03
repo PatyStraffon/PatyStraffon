@@ -620,3 +620,18 @@ body.cv-open .cv-photo{max-width:340px}
 .app-get p.app-note{margin:14px 0 0;font-size:.98rem}
 .fapp .app-note{margin-top:-4px;padding-left:88px}
 @media (max-width:720px){.fapp .app-note{padding-left:0}}
+
+/* Waitlist thank-you card (M Program) */
+.wl-ask{display:grid;gap:22px;justify-items:center;width:100%}
+.wl-ask[hidden],.wl-card[hidden]{display:none}
+.wl-card{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);width:min(100%,980px);margin:0 auto;padding:24px;background:var(--porcelain);text-align:left;box-shadow:0 24px 60px -30px rgba(90,62,38,.45);outline:0}
+.wl-card::after{content:"";position:absolute;inset:12px;border:1px solid var(--taupe);pointer-events:none}
+.wl-photo{width:100%;height:100%;min-height:420px;object-fit:cover}
+.wl-text{display:grid;gap:16px;align-content:center;justify-items:start;padding:clamp(24px,4vw,52px)}
+.cta .wl-text p{margin:0;font-size:1.08rem}
+.wl-text h2 em{display:block}
+.wl-rule{width:40px;height:1px;background:var(--taupe)}
+.wl-mark{display:grid;gap:4px;margin-top:14px;text-transform:uppercase}
+.wl-mark b{font:400 1.1rem var(--logo);letter-spacing:.14em}
+.wl-mark i{font:500 .56rem var(--label);letter-spacing:.5em;color:var(--bronze-deep)}
+@media (max-width:760px){.wl-card{grid-template-columns:minmax(0,1fr)}.wl-photo{min-height:0;aspect-ratio:4/3;object-position:center 30%}}

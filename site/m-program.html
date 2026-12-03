@@ -254,19 +254,58 @@
 
 <section data-section="waitlist" class="cta" id="waitlist">
   <div class="wrap">
+    <div class="wl-ask" id="wl-ask">
     <span class="label">Starts January 18, 2027</span>
     <h2>Join the <em class="b">waitlist</em></h2>
     <p>We begin on Monday, January 18, 2027 with a live kick-off call, and the eight weeks run through Sunday, March 14, just before spring break. If you're near Vancouver, the day retreat on Saturday, January 16 is a beautiful way to arrive. Join the list to hear first and save your spot.</p>
-    <form name="m-program-waitlist" data-goal-form="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" data-ok="mok" novalidate style="width:min(100%,520px)">
+    <form name="m-program-waitlist" data-goal-form="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" data-own="1" novalidate style="width:min(100%,520px)">
       <input type="hidden" name="form-name" value="m-program-waitlist"><p hidden><label>Company <input name="company"></label></p>
       <label for="moke" class="label" style="position:absolute;left:-9999px">Email</label>
       <input id="moke" name="email" type="email" placeholder="Your email" required autocomplete="email">
       <button class="btn btn-bronze" type="submit">Join the waitlist</button>
     </form>
     <p class="consent">By joining, you agree to get emails from Paty Straffon Wellness. Unsubscribe anytime. <a href="/privacy">Privacy policy</a></p>
-    <p class="ok" id="mok" hidden>Thank you, you're on the list. You'll hear first when doors open.</p>
+    <p class="ok" id="mok" hidden></p>
+    </div>
+    <div class="wl-card" id="wl-done" tabindex="-1" role="status" hidden>
+      <img class="wl-photo" width="900" height="900" loading="lazy" decoding="async" src="/images/waitlist-thank-you.jpg" alt="Paty Straffon smiling on a sofa">
+      <div class="wl-text">
+        <span class="label">The M Program</span>
+        <h2>You're on <em class="b">the list.</em></h2>
+        <span class="wl-rule"></span>
+        <p>I'm so glad you're here, lovely. You'll hear from me first, before the doors open on Sunday, January 10.</p>
+        <p>While you wait, find out which of the 5 Levers to start with. It's free and takes four minutes.</p>
+        <a data-goal="waitlist-check-in" class="btn btn-bronze" href="/#guide">Take the check-in</a>
+        <span class="wl-mark"><b>Paty Straffon</b><i>Wellness</i></span>
+      </div>
+    </div>
   </div>
 </section>
+<script>
+// The waitlist: adds her to the Flodesk founding list (/api/waitlist) and keeps a copy in Netlify Forms.
+(function(){
+  var f = document.querySelector('form[name="m-program-waitlist"]'); if (!f) return;
+  var sec = document.getElementById("waitlist"), ask = document.getElementById("wl-ask"), done = document.getElementById("wl-done"), msg = document.getElementById("mok"), btn = f.querySelector("button");
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    var d = new FormData(f), data = { email: String(d.get("email") || "").trim(), company: String(d.get("company") || "") };
+    btn.disabled = true; btn.textContent = "Saving…"; msg.hidden = true;
+    // A copy goes to Netlify Forms too, so no sign-up is ever lost.
+    var backup = fetch("/", { method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body: new URLSearchParams({"form-name":"m-program-waitlist", email:data.email, company:data.company}).toString() })
+      .then(function(r){ return r.ok; }).catch(function(){ return false; });
+    var main = fetch("/api/waitlist", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(data) })
+      .then(function(r){ return r.ok; }).catch(function(){ return false; });
+    Promise.all([main, backup]).then(function(r){
+      if (r[0] || r[1]) { ask.hidden = true; done.hidden = false; sec.scrollIntoView({block:"center"}); done.focus({preventScroll:true}); return; }
+      btn.disabled = false; btn.textContent = "Join the waitlist";
+      msg.hidden = false; msg.classList.add("err");
+      msg.textContent = "Sorry, that didn't go through. Please try again, or email paty@patystraffon.com and I'll add you.";
+    });
+  });
+})();
+</script>
 </main>
 <footer>
   <div class="wrap">

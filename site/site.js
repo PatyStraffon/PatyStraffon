@@ -12,7 +12,7 @@
     window.addEventListener('resize',function(){if(!m.hidden&&getComputedStyle(b).display==='none')set(false)});
   }
   document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
-  document.querySelectorAll('form[data-netlify]').forEach(function(f){
+  document.querySelectorAll('form[data-netlify]:not([data-own])').forEach(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
       if(!f.checkValidity()){f.reportValidity();return}
